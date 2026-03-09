@@ -11,10 +11,24 @@
 - "블로그 포스트 자동 생성"
 - "블로그 자동화 실행"
 
+## 설치
+
+```bash
+# 스킬 디렉토리로 이동
+SKILL_DIR=~/.claude/skills/blog-automation
+
+# 초기 설정 실행
+cd $SKILL_DIR && bash setup.sh
+
+# config.yaml 생성 (최초 1회)
+cp config.yaml.example config.yaml
+# → config.yaml에 API 키 입력
+```
+
 ## 전제 조건
 
-- `~/work/blog-automation/config.yaml`에 API 키 설정 완료
-- `bash ~/work/blog-automation/setup.sh` 실행 완료
+- `~/.claude/skills/blog-automation/config.yaml`에 API 키 설정 완료
+- `bash ~/.claude/skills/blog-automation/setup.sh` 실행 완료
 - Tistory OAuth 인증 완료 (`access_token` 설정됨)
 
 ---
@@ -24,7 +38,7 @@
 ### Step 1: 트렌드 수집 및 키워드 결정
 
 ```bash
-cd ~/work/blog-automation
+cd ~/.claude/skills/blog-automation
 python scripts/get_trends.py
 ```
 
@@ -144,7 +158,7 @@ python scripts/get_trends.py
 - 제목 텍스트: 크고 굵게, 2줄 이내
 - 깔끔하고 신뢰감 있는 디자인
 
-저장 경로: ~/work/blog-automation/images/[YYYYMMDD_키워드].png
+저장 경로: ~/.claude/skills/blog-automation/images/[YYYYMMDD_키워드].png
 ```
 
 ---
@@ -154,7 +168,7 @@ python scripts/get_trends.py
 #### Tistory
 
 ```bash
-cd ~/work/blog-automation
+cd ~/.claude/skills/blog-automation
 python scripts/post_tistory.py post \
   --title "[제목]" \
   --content "[HTML 본문]" \
